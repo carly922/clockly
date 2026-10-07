@@ -5,6 +5,7 @@ const MONTHSTEXT = ["" , "January" , "February" , "March" , "April" , "May" , "J
 var fulltime
 var year
 var day
+var day_string
 var month
 var month_string
 var hour
@@ -29,6 +30,7 @@ func _on_timer_timeout() -> void:
 	minute = fulltime["minute"]
 	second = fulltime["second"]
 	
+	#zero padding for minutes and seconds
 	month_string = MONTHSTEXT[month] if (month >= 1 and month <= 12) else "Unknown"
 	if(minute < 10):
 		display_minute = "0" + str(minute)
@@ -40,10 +42,17 @@ func _on_timer_timeout() -> void:
 	else:
 		display_second = str(second)
 	
-	text = (month_string + " " + str(day) + ", " + str(year) + "\n" + str(hour) + ":" + display_minute + ":" + display_second)
-	
-	
+	#ordinal suffixes
+	if(day == 1 || (day % 10 == 1 && day > 19)):
+		day_string = (str(day) + "st")
+	if(day == 2 || (day % 10 == 2 && day > 19)):
+		day_string = (str(day) + "nd")
+	if(day == 3 || (day % 10 == 3 && day > 19)):
+		day_string = (str(day) + "rd")
+	if(day % 10 == 4 || day % 10 == 5 || day % 10 == 6 || day % 10 == 7 || day % 10 == 8 || day % 10 == 9 || day % 10 == 0 || (day >= 11 && day <= 19)):
+		day_string = (str(day) + "th")
 		
+	text = (month_string + " " + day_string + ", " + str(year) + "\n" + str(hour) + ":" + display_minute + ":" + display_second)
 	
 	# make so not everything needs to update every second probably
 	# mod operator to sort out 1st,2nd,3rd, etc
