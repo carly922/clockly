@@ -17,6 +17,9 @@ var minute
 var display_minute
 var second
 var display_second
+var date_format
+var year_toggle = _on_toggled()
+var separator = _on_separator_selected()
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -63,3 +66,21 @@ func _on_timer_timeout() -> void:
 	text = (weekday_string + ", " + month_string + " " + day_string + ", " + str(year) + "\n" + str(hour) + ":" + display_minute + ":" + display_second)
 	
 	# make so not everything needs to update every second probably
+
+# CHANGES DATE FORMAT
+func _on_format_selected(index: int) -> void:
+	match index:
+		#MM-DD
+		0:
+			date_format = (month )
+
+
+# CHANGES YEAR TOGGLED
+func _on_toggled(toggled_on: bool) -> bool:
+	if(toggled_on == true):
+		return true
+	return false
+
+
+func _on_separator_selected(index: int) -> int:
+	pass # Replace with function body.
