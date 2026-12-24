@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://bvjbbukoy33nk"]
 
-[ext_resource type="Script" uid="uid://bukpgo5iapqr8" path="res://time_date_display.gd" id="1_bvb5x"]
+[ext_resource type="Script" uid="uid://b7dt77yc11vwe" path="res://settings.gd" id="1_2fv1l"]
 
 [node name="Settings" type="Node2D" unique_id=1151727155]
+script = ExtResource("1_2fv1l")
 metadata/_edit_horizontal_guides_ = [218.0]
 
 [node name="DateToggle" type="OptionButton" parent="." unique_id=962950503]
@@ -20,7 +21,6 @@ popup/item_2/text = "DM Written"
 popup/item_2/id = 2
 popup/item_3/text = "MD Written"
 popup/item_3/id = 3
-script = ExtResource("1_bvb5x")
 
 [node name="Label" type="Label" parent="." unique_id=1208519270]
 offset_left = 489.0
@@ -35,7 +35,6 @@ offset_top = 281.0
 offset_right = 724.0
 offset_bottom = 321.0
 text = "Show Year?"
-script = ExtResource("1_bvb5x")
 
 [node name="Separator" type="OptionButton" parent="." unique_id=1959669268]
 offset_left = 596.0
@@ -50,8 +49,7 @@ popup/item_1/text = "-"
 popup/item_1/id = 1
 popup/item_2/text = "."
 popup/item_2/id = 2
-script = ExtResource("1_bvb5x")
 
-[connection signal="toggled" from="CheckBox" to="CheckBox" method="_on_toggled"]
-[connection signal="item_selected" from="Separator" to="Separator" method="_on_separator_selected"]
-[connection signal="item_selected" from="Separator" to="Separator" method="_on_format_selected"]
+[connection signal="item_selected" from="DateToggle" to="." method="_on_date_toggle_item_selected"]
+[connection signal="toggled" from="CheckBox" to="." method="_on_check_box_toggled"]
+[connection signal="item_selected" from="Separator" to="." method="_on_separator_item_selected"]
