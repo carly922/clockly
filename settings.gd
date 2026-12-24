@@ -4,7 +4,6 @@ var config = ConfigFile.new()
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-
 	var load_config = config.load("user://settings.ini")
 	
 	if load_config != OK:
